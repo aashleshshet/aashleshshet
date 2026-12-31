@@ -6,35 +6,35 @@
 <text class="title" x="35" y="53">Languages</text>
 <text class="title" x="577" y="53">GitHub activity</text>
 <circle cx="145" cy="201" r="87" fill="none" stroke="#61f6e7" stroke-width="32"
-        transform="rotate(-90 145 201)" pathLength="100" stroke-dasharray="39.07594 100"
+        transform="rotate(-90 145 201)" pathLength="100" stroke-dasharray="42.28076 100"
         stroke-dashoffset="0.00000"/>
     <circle cx="283" cy="101" r="7" fill="#61f6e7"/>
     <text x="301" y="109">Python</text>
-    <text x="510" y="109" text-anchor="end">39.1%</text>
+    <text x="510" y="109" text-anchor="end">42.3%</text>
 <circle cx="145" cy="201" r="87" fill="none" stroke="#ffd389" stroke-width="32"
-        transform="rotate(-90 145 201)" pathLength="100" stroke-dasharray="32.29556 100"
-        stroke-dashoffset="-39.07594"/>
+        transform="rotate(-90 145 201)" pathLength="100" stroke-dasharray="35.30562 100"
+        stroke-dashoffset="-42.28076"/>
     <circle cx="283" cy="147" r="7" fill="#ffd389"/>
     <text x="301" y="155">TypeScript</text>
-    <text x="510" y="155" text-anchor="end">32.3%</text>
+    <text x="510" y="155" text-anchor="end">35.3%</text>
 <circle cx="145" cy="201" r="87" fill="none" stroke="#8ecaff" stroke-width="32"
-        transform="rotate(-90 145 201)" pathLength="100" stroke-dasharray="10.70127 100"
-        stroke-dashoffset="-71.37149"/>
+        transform="rotate(-90 145 201)" pathLength="100" stroke-dasharray="11.69867 100"
+        stroke-dashoffset="-77.58638"/>
     <circle cx="283" cy="193" r="7" fill="#8ecaff"/>
     <text x="301" y="201">CSS</text>
-    <text x="510" y="201" text-anchor="end">10.7%</text>
+    <text x="510" y="201" text-anchor="end">11.7%</text>
 <circle cx="145" cy="201" r="87" fill="none" stroke="#fc957c" stroke-width="32"
-        transform="rotate(-90 145 201)" pathLength="100" stroke-dasharray="7.98399 100"
-        stroke-dashoffset="-82.07277"/>
+        transform="rotate(-90 145 201)" pathLength="100" stroke-dasharray="8.54419 100"
+        stroke-dashoffset="-89.28505"/>
     <circle cx="283" cy="239" r="7" fill="#fc957c"/>
-    <text x="301" y="247">Kotlin</text>
-    <text x="510" y="247" text-anchor="end">8.0%</text>
+    <text x="301" y="247">JavaScript</text>
+    <text x="510" y="247" text-anchor="end">8.5%</text>
 <circle cx="145" cy="201" r="87" fill="none" stroke="#95aaa9" stroke-width="32"
-        transform="rotate(-90 145 201)" pathLength="100" stroke-dasharray="9.94325 100"
-        stroke-dashoffset="-90.05675"/>
+        transform="rotate(-90 145 201)" pathLength="100" stroke-dasharray="2.17076 100"
+        stroke-dashoffset="-97.82924"/>
     <circle cx="283" cy="285" r="7" fill="#95aaa9"/>
     <text x="301" y="293">Other</text>
-    <text x="510" y="293" text-anchor="end">9.9%</text>
+    <text x="510" y="293" text-anchor="end">2.2%</text>
 <polygon points="810.00,179.00 833.78,196.27 824.69,224.23 795.31,224.23 786.22,196.27" fill="none" stroke="#52666c" stroke-dasharray="4 4"/>
 <polygon points="810.00,154.00 857.55,188.55 839.39,244.45 780.61,244.45 762.45,188.55" fill="none" stroke="#52666c" stroke-dasharray="4 4"/>
 <polygon points="810.00,129.00 881.33,180.82 854.08,264.68 765.92,264.68 738.67,180.82" fill="none" stroke="#52666c" stroke-dasharray="4 4"/>
