@@ -19,7 +19,7 @@
 <div align="left">
 
 - I’m a **BCA student at Manipal University Jaipur**. I build tools that help developers understand why a line of code was flagged and decide whether it needs a fix.
-- My main project is **CodeGuardian AI**. I also work on phishing analysis, API security and incident investigation. Outside security, I built an Android launcher in Kotlin.
+- My main project is **CodeGuardian AI**. I also work on phishing analysis, API security and incident investigation.
 - I earned the **Google IT Support Professional Certificate** and completed IBM’s **Introduction to Cybersecurity Essentials**.
 - I’m looking for a **remote internship** in application security, security analysis or security automation. [Connect with me on LinkedIn](https://www.linkedin.com/in/aashleshramadasshet/).
 
@@ -34,14 +34,25 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/portrait-still.svg"/>
-  <img src="./assets/portrait.svg" width="100%" alt="My avatar in glasses and an orange jacket points toward Python, FastAPI, Kotlin, TypeScript, React and Git."/>
+  <img src="./assets/portrait.svg" width="100%" alt="My avatar in glasses and an orange jacket points toward Python, FastAPI, OpenAPI, Docker, scikit-learn and Linux."/>
 </picture>
 
 <em>Letters and symbols form the portrait and all six icons.</em>
 
 ## Skills
 
-<img src="./assets/skills.svg" width="100%" alt="Python, FastAPI, PostgreSQL, Docker, React, Next.js, TypeScript, scikit-learn, Git, Ollama, Kotlin and Redis."/>
+<picture>
+  <source media="(max-width: 650px)" srcset="./assets/skills-mobile.svg"/>
+  <img src="./assets/skills.svg" width="100%" alt="Application security — code review, static application security testing (SAST), API security and OpenAPI. Security operations — incident response, MITRE ATT&amp;CK, phishing analysis and Linux. Tools — Python, FastAPI, Docker and scikit-learn."/>
+</picture>
+
+<div align="left">
+
+- **Application security** — I use static application security testing (SAST) to review code in CodeGuardian AI. In OnescanX, I check REST APIs against their OpenAPI specifications.
+- **Security operations** — In SentinelForge, I trace alerts back to Linux and Windows events and map detections to MITRE ATT&amp;CK techniques.
+- **Machine learning** — I use scikit-learn in PhishGuardX to classify suspicious URLs and filter email spam.
+
+</div>
 
 ## Projects
 
@@ -56,11 +67,9 @@ The local workspace puts findings from Semgrep, Bandit and Gitleaks next to the 
 
 ### More projects
 
-<a href="https://github.com/aashleshshet/SentinelFORGE"><picture><source media="(max-width: 650px)" srcset="./assets/cart0-small.svg"/><img width="48%" src="./assets/cart0.svg" alt="SentinelForge — Follow a security alert back to the original events."/></picture></a>
-<a href="https://github.com/aashleshshet/PhishGuardX"><picture><source media="(max-width: 650px)" srcset="./assets/cart1-small.svg"/><img width="48%" src="./assets/cart1.svg" alt="PhishGuardX — Check links, email, screenshots and QR codes for signs of phishing."/></picture></a>
-
-<a href="https://github.com/aashleshshet/Scanx"><picture><source media="(max-width: 650px)" srcset="./assets/cart2-small.svg"/><img width="48%" src="./assets/cart2.svg" alt="OnescanX — Review REST APIs against their OpenAPI specifications."/></picture></a>
-<a href="https://github.com/aashleshshet/NOVA"><picture><source media="(max-width: 650px)" srcset="./assets/cart3-small.svg"/><img width="48%" src="./assets/cart3.svg" alt="NOVA — Customize the Android home screen with a Kotlin and Jetpack Compose launcher."/></picture></a>
+<a href="https://github.com/aashleshshet/SentinelFORGE"><picture><source media="(max-width: 650px)" srcset="./assets/cart0-small.svg"/><img width="32%" src="./assets/cart0.svg" alt="SentinelForge — Follow a security alert back to the original events."/></picture></a>
+<a href="https://github.com/aashleshshet/PhishGuardX"><picture><source media="(max-width: 650px)" srcset="./assets/cart1-small.svg"/><img width="32%" src="./assets/cart1.svg" alt="PhishGuardX — Check links, email, screenshots and QR codes for signs of phishing."/></picture></a>
+<a href="https://github.com/aashleshshet/Scanx"><picture><source media="(max-width: 650px)" srcset="./assets/cart2-small.svg"/><img width="32%" src="./assets/cart2.svg" alt="OnescanX — Review REST APIs against their OpenAPI specifications."/></picture></a>
 
 <a href="https://github.com/aashleshshet?tab=repositories"><img src="./assets/pill-repositories.svg" alt="Browse all repositories"/></a>
 
@@ -76,7 +85,7 @@ The local workspace puts findings from Semgrep, Bandit and Gitleaks next to the 
 
 <img width="100%" src="./assets/snake.svg" alt="A golden snake visits each active day in my GitHub contribution calendar."/>
 
-<img width="100%" src="./assets/activity.svg" alt="Languages by code size in the five featured projects and GitHub activity over the last 12 months."/>
+<img width="100%" src="./assets/activity.svg" alt="Languages by code size in the four featured security projects and GitHub activity over the last 12 months."/>
 
 <sub>GitHub Actions refreshes the skyline, snake and charts daily.</sub>
 
