@@ -1,7 +1,7 @@
 """Refresh the profile artwork from GitHub’s calendar and public repositories."""
 from base64 import b64encode
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from html import escape
 import re
 import json
@@ -12,65 +12,123 @@ import subprocess
 
 # Only public repositories owned by the profile author enter the counters.
 AUTHOR_ID = "U_kgDOFPPaqQ"
-query = """
-query($after: String) {user(login:"aashleshshet") {
-  id createdAt
-  contributionsCollection {
-    commitContributionsByRepository(maxRepositories:100) {
-      repository { id visibility }
-      contributions(first:1) { totalCount }
-    }
-    totalPullRequestContributions
-    totalIssueContributions totalPullRequestReviewContributions totalRepositoryContributions
-    contributionCalendar {totalContributions weeks {contributionDays {contributionCount}}}
+# Use one UTC window for the whole refresh, including all pages of history.
+end = datetime.now(timezone.utc).replace(microsecond=0)
+start = end - timedelta(days=365)
+history = """
+fragment AuthorPage on Commit {
+  history(first:100, after:$cursor, since:$since, until:$until) {
+    pageInfo { hasNextPage endCursor }
+    nodes { author { user { id } } }
   }
-  repositories(privacy:PUBLIC, ownerAffiliations:OWNER, first:30, after:$after, orderBy:{field:CREATED_AT,direction:ASC}) {
-    totalCount pageInfo { hasNextPage endCursor } nodes {
-      id name visibility stargazerCount
-      languages(first: 50, orderBy: {field: SIZE, direction: DESC}) {
-        edges { size node { name } }
+}
+"""
+query = """
+query($after:String, $cursor:String, $since:GitTimestamp!, $until:GitTimestamp!) {
+  user(login:"aashleshshet") {
+    id createdAt
+    contributionsCollection {
+      totalPullRequestContributions totalIssueContributions
+      totalPullRequestReviewContributions totalRepositoryContributions
+      contributionCalendar {totalContributions weeks {contributionDays {contributionCount}}}
+    }
+    repositories(privacy:PUBLIC, ownerAffiliations:OWNER, first:20, after:$after,
+                 orderBy:{field:CREATED_AT,direction:ASC}) {
+      totalCount pageInfo { hasNextPage endCursor }
+      nodes {
+        id name visibility owner { id } stargazerCount
+        defaultBranchRef { target { ... on Commit { id ...AuthorPage } } }
+        languages(first:50, orderBy:{field:SIZE,direction:DESC}) {
+          edges { size node { name } }
+        }
       }
     }
   }
-}}
-"""
-def fetch_page(cursor=None):
-    args = ["gh", "api", "graphql", "-f", "query="+query]
-    if cursor:
-        args += ["-f", "after="+cursor]
+}
+""" + history
+more_history = """
+query($head:ID!, $cursor:String!, $since:GitTimestamp!, $until:GitTimestamp!) {
+  node(id:$head) {
+    ... on Commit {
+      repository { id visibility owner { id } }
+      ...AuthorPage
+    }
+  }
+}
+""" + history
+
+
+def graphql(document, **variables):
+    args = ["gh", "api", "graphql", "-f", "query="+document]
+    for name, value in dict(since=start.isoformat(), until=end.isoformat(), **variables).items():
+        if value is not None:
+            args.extend(["-f", name+"="+value])
     response = json.loads(subprocess.check_output(args))
     if response.get("errors"):
         raise RuntimeError("GitHub returned incomplete profile data")
-    public_user = response["data"]["user"]
-    if public_user["id"] != AUTHOR_ID:
+    return response["data"]
+
+
+def fetch_page(cursor=None):
+    result = graphql(query, after=cursor)["user"]
+    if result["id"] != AUTHOR_ID:
         raise RuntimeError("Unexpected GitHub user")
-    return public_user
+    return result
+
+
+def check_repo(repo):
+    if repo["visibility"] != "PUBLIC" or repo["owner"]["id"] != AUTHOR_ID:
+        raise RuntimeError("Unexpected non-public or unowned repository")
+
+
+def next_page(page):
+    info = page["pageInfo"]
+    if not info["hasNextPage"]:
+        return None
+    if not info["endCursor"]:
+        raise RuntimeError("Missing pagination cursor")
+    return info["endCursor"]
+
+
+def authored_commits(repo):
+    # An empty repository counts as a repo but has no commits yet.
+    branch = repo["defaultBranchRef"]
+    if branch is None:
+        return 0
+    head = branch["target"]
+    page = head["history"]
+    total = 0
+    while True:
+        # Match the public GitHub account, including linked author emails.
+        # Other contributors, unlinked authors and automation do not count.
+        for item in page["nodes"]:
+            author = (item["author"] or {}).get("user")
+            if author and author["id"] == AUTHOR_ID:
+                total += 1
+        cursor = next_page(page)
+        if cursor is None:
+            return total
+        # Stay on the same commit even if a push arrives mid-refresh.
+        result = graphql(more_history, head=head["id"], cursor=cursor)["node"]
+        check_repo(result["repository"])
+        if result["repository"]["id"] != repo["id"]:
+            raise RuntimeError("History changed repositories")
+        page = result["history"]
 
 
 user = fetch_page()
 calendar = user["contributionsCollection"]["contributionCalendar"]
 repos = user["repositories"]
 page = repos
-while page["pageInfo"]["hasNextPage"]:
-    cursor = page["pageInfo"]["endCursor"]
-    if not cursor:
-        raise RuntimeError("Missing pagination cursor")
+while (cursor := next_page(page)) is not None:
     page = fetch_page(cursor)["repositories"]
     repos["nodes"].extend(page["nodes"])
-if len({r["name"] for r in repos["nodes"]}) != repos["totalCount"]:
-    raise RuntimeError("Repository list changed while fetching. Retry on the next refresh.")
-# Fail closed on unexpected visibility. Never include non-public data in a card.
-if any(repo["visibility"] != "PUBLIC" for repo in repos["nodes"]):
-    raise RuntimeError("Unexpected non-public result")
+if len({r["id"] for r in repos["nodes"]}) != repos["totalCount"] or len(repos["nodes"]) != repos["totalCount"]:
+    raise RuntimeError("Repository list changed mid-refresh")
+for repo in repos["nodes"]:
+    check_repo(repo)
 stars = sum(repo["stargazerCount"] for repo in repos["nodes"])
-# GitHub's per-repository contribution counts include all linked author emails.
-# Intersect with the public owner list, even if private activity is visible.
-public_ids = {repo["id"] for repo in repos["nodes"]}
-commits = sum(
-    item["contributions"]["totalCount"]
-    for item in user["contributionsCollection"]["commitContributionsByRepository"]
-    if item["repository"]["visibility"] == "PUBLIC" and item["repository"]["id"] in public_ids
-)
+commits = sum(authored_commits(repo) for repo in repos["nodes"])
 rng = random.Random(187)
 svg = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500">
 <defs><linearGradient id="sky" x2="1" y2=".4"><stop stop-color="#102528"/><stop offset="1" stop-color="#0e1013"/></linearGradient>
