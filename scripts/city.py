@@ -146,9 +146,10 @@ panel += '<text x="540" y="355" text-anchor="middle" font-size="20" style="fill:
 Path("assets/trophies.svg").write_text(panel+'\n')
 
 # The card order follows the README, independently of GitHub's pin order.
-projects = ["SentinelFORGE", "PhishGuardX", "Scanx", "NOVA", "CodeGuardian"]
+cards = ["SentinelFORGE", "PhishGuardX", "Scanx"]
+projects = {"CodeGuardian", *cards}
 counts = {repo["name"]: repo["stargazerCount"] for repo in repos["nodes"]}
-for index, project in enumerate(projects[:-1]):
+for index, project in enumerate(cards):
     if project not in counts:
         continue
     card = Path(f"assets/cart{index}.svg")
@@ -159,7 +160,7 @@ for index, project in enumerate(projects[:-1]):
         raise ValueError(f"Expected one star count in {card}")
     card.write_text(updated)
 
-# Use GitHub's language bytes for all five featured projects.
+# Use GitHub's language bytes for the four featured security projects.
 languages = Counter()
 for repo in repos["nodes"]:
     if repo["name"] in projects:
