@@ -101,7 +101,7 @@ The local workspace shows each finding next to the relevant code. Reviewers can 
 
 <img width="100%" src="./assets/activity.svg" alt="Languages by code size in the four featured security projects and GitHub activity over the last 12 months."/>
 
-<sub>GitHub Actions checks for changes every five minutes. GitHub may delay contribution totals.</sub>
+<sub>GitHub Actions schedules a check every five minutes. Updates can take longer.</sub>
 
 ## Contact
 
@@ -124,7 +124,7 @@ The local workspace shows each finding next to the relevant code. Reviewers can 
 
 The chalkboard and glass signature use animated SVG strokes. The orange jacket, glasses and scarf come from the same character design. The ASCII portrait and six icons use colored text. CSS animates the wink and cycles through the tools.
 
-A <a href="./scripts/city.py"><img src="./assets/pill-script.svg" alt="Python script"/></a> turns GitHub activity into a skyline, a snake, charts and milestones. A <a href="./.github/workflows/city.yml"><img src="./assets/pill-workflow.svg" alt="scheduled workflow"/></a> checks for updates after pushes and new stars on this profile repository, and every five minutes across my public repositories. The counters cover my public repositories, the stars they’ve received and the commits GitHub credits to me in those repositories over the last year.
+A <a href="./scripts/city.py"><img src="./assets/pill-script.svg" alt="Python script"/></a> turns GitHub activity into a skyline, a snake, charts and milestones. A <a href="./.github/workflows/city.yml"><img src="./assets/pill-workflow.svg" alt="scheduled workflow"/></a> also runs when someone stars this profile repository or I push to its main branch. The About counters include only public repositories I own. They show how many I have, how many stars they’ve received and how many commits I authored on their default branches in the past 365 days.
 
 Design inspiration from <a href="https://github.com/Meghamittal0920"><img src="./assets/pill-inspiration.svg" alt="Megha Mittal"/></a>. Icons from <a href="https://simpleicons.org/"><img src="./assets/pill-icons.svg" alt="Simple Icons"/></a>. <a href="./licenses/"><img src="./assets/pill-licenses.svg" alt="Font and icon licenses"/></a>.
 
