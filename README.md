@@ -20,7 +20,6 @@
 
 - I’m a **BCA student at Manipal University Jaipur**. I build tools that help developers understand why a line of code was flagged and decide whether it needs a fix.
 - My main project is **CodeGuardian AI**. I also work on phishing analysis, API security and incident investigation.
-- I earned the **Google IT Support Professional Certificate** and completed IBM’s **Introduction to Cybersecurity Essentials**.
 - I’m looking for a **remote internship** in application security, security analysis or security automation. [Connect with me on LinkedIn](https://www.linkedin.com/in/aashleshramadasshet/).
 
 </div>
@@ -54,13 +53,22 @@
 
 </div>
 
+### Security tools
+
+<div align="left">
+
+- **Semgrep and Bandit** flag code patterns for review. I use OWASP and CWE references to explain what each finding means.
+- **Gitleaks** checks for exposed credentials. **Trivy and OSV-Scanner** help review dependencies and configuration.
+
+</div>
+
 ## Projects
 
 <a href="https://github.com/aashleshshet/CodeGuardian"><img width="100%" src="./assets/quest.svg" alt="CodeGuardian AI. Inspect the flagged line, check the evidence and review the suggested fix."/></a>
 
 **[CodeGuardian AI](https://github.com/aashleshshet/CodeGuardian)** checks Python, JavaScript and TypeScript in the browser without uploading the source file.
 
-The local workspace puts findings from Semgrep, Bandit and Gitleaks next to the relevant code. It keeps AI suggestions separate so reviewers can check the evidence before accepting a patch.
+The local workspace shows each finding next to the relevant code. Reviewers can compare a suggested patch with the original and decide whether to export it.
 
 <a href="https://github.com/aashleshshet/CodeGuardian#what-works"><picture><source media="(max-width: 480px)" srcset="./assets/pill-case-mobile.svg"/><img src="./assets/pill-case.svg" alt="How it works"/></picture></a>
 <a href="https://github.com/aashleshshet/CodeGuardian"><picture><source media="(max-width: 480px)" srcset="./assets/pill-code-mobile.svg"/><img src="./assets/pill-code.svg" alt="View code"/></picture></a>
@@ -72,6 +80,12 @@ The local workspace puts findings from Semgrep, Bandit and Gitleaks next to the 
 <a href="https://github.com/aashleshshet/Scanx"><picture><source media="(max-width: 650px)" srcset="./assets/cart2-small.svg"/><img width="32%" src="./assets/cart2.svg" alt="OnescanX — Review REST APIs against their OpenAPI specifications."/></picture></a>
 
 <a href="https://github.com/aashleshshet?tab=repositories"><img src="./assets/pill-repositories.svg" alt="Browse all repositories"/></a>
+
+## Certifications
+
+<a href="https://www.coursera.org/account/accomplishments/specialization/XNWY2BXSD94R"><picture><source media="(max-width: 650px)" srcset="./assets/credential-google-mobile.svg"/><img width="100%" src="./assets/credential-google.svg" alt="Verify Google · Google IT Support · Professional Certificate · 27 Nov 2026 on Coursera"/></picture></a>
+
+<a href="https://www.coursera.org/account/accomplishments/verify/OWJLVFNJNVY3"><picture><source media="(max-width: 650px)" srcset="./assets/credential-ibm-mobile.svg"/><img width="100%" src="./assets/credential-ibm.svg" alt="Verify IBM · Introduction to Cybersecurity Essentials · Course Certificate · 1 Nov 2026 on Coursera"/></picture></a>
 
 ## Achievements
 
@@ -87,7 +101,7 @@ The local workspace puts findings from Semgrep, Bandit and Gitleaks next to the 
 
 <img width="100%" src="./assets/activity.svg" alt="Languages by code size in the four featured security projects and GitHub activity over the last 12 months."/>
 
-<sub>GitHub Actions refreshes the skyline, snake and charts daily.</sub>
+<sub>GitHub Actions checks for changes every five minutes. GitHub may delay contribution totals.</sub>
 
 ## Contact
 
@@ -110,7 +124,7 @@ The local workspace puts findings from Semgrep, Bandit and Gitleaks next to the 
 
 The chalkboard and glass signature use animated SVG strokes. The orange jacket, glasses and scarf come from the same character design. The ASCII portrait and six icons use colored text. CSS animates the wink and cycles through the tools.
 
-A <a href="./scripts/city.py"><img src="./assets/pill-script.svg" alt="Python script"/></a> turns GitHub activity into a skyline, a snake, charts and milestones. A <a href="./.github/workflows/city.yml"><img src="./assets/pill-workflow.svg" alt="scheduled workflow"/></a> refreshes them along with the counters and project stars.
+A <a href="./scripts/city.py"><img src="./assets/pill-script.svg" alt="Python script"/></a> turns GitHub activity into a skyline, a snake, charts and milestones. A <a href="./.github/workflows/city.yml"><img src="./assets/pill-workflow.svg" alt="scheduled workflow"/></a> checks for updates after pushes and new stars on this profile repository, and every five minutes across my public repositories. The counters cover my public repositories, the stars they’ve received and the commits GitHub credits to me in those repositories over the last year.
 
 Design inspiration from <a href="https://github.com/Meghamittal0920"><img src="./assets/pill-inspiration.svg" alt="Megha Mittal"/></a>. Icons from <a href="https://simpleicons.org/"><img src="./assets/pill-icons.svg" alt="Simple Icons"/></a>. <a href="./licenses/"><img src="./assets/pill-licenses.svg" alt="Font and icon licenses"/></a>.
 
