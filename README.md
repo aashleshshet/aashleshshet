@@ -8,10 +8,10 @@
 ## About me
 
 <picture>
-  <source media="(max-width: 650px) and (prefers-reduced-motion: reduce)" srcset="./assets/about-mobile-still.svg"/>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/about-still.svg"/>
-  <source media="(max-width: 650px)" srcset="./assets/about-mobile.svg"/>
-  <img width="100%" src="./assets/about.svg" alt="Aashlesh Ramadas Shet · Application security and secure code review · Open to remote cybersecurity internships."/>
+  <source media="(max-width: 650px) and (prefers-reduced-motion: reduce)" srcset="./assets/counters/about-mobile-still-6-6-84.svg"/>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/counters/about-still-6-6-84.svg"/>
+  <source media="(max-width: 650px)" srcset="./assets/counters/about-mobile-6-6-84.svg"/>
+  <img width="100%" src="./assets/counters/about-6-6-84.svg" alt="Aashlesh Ramadas Shet · Application security and secure code review · Open to remote cybersecurity internships."/>
 </picture>
 
 <br/>
