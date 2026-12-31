@@ -10,17 +10,23 @@ from pathlib import Path
 import random
 import subprocess
 
+# Only public repositories owned by the profile author enter the counters.
+AUTHOR_ID = "U_kgDOFPPaqQ"
 query = """
-{user(login:"aashleshshet") {
-  createdAt
+query($after: String) {user(login:"aashleshshet") {
+  id createdAt
   contributionsCollection {
-    totalCommitContributions totalPullRequestContributions
+    commitContributionsByRepository(maxRepositories:100) {
+      repository { id visibility }
+      contributions(first:1) { totalCount }
+    }
+    totalPullRequestContributions
     totalIssueContributions totalPullRequestReviewContributions totalRepositoryContributions
     contributionCalendar {totalContributions weeks {contributionDays {contributionCount}}}
   }
-  repositories(privacy:PUBLIC, ownerAffiliations:OWNER, first:100) {
-    totalCount nodes {
-      name stargazerCount
+  repositories(privacy:PUBLIC, ownerAffiliations:OWNER, first:30, after:$after, orderBy:{field:CREATED_AT,direction:ASC}) {
+    totalCount pageInfo { hasNextPage endCursor } nodes {
+      id name visibility stargazerCount
       languages(first: 50, orderBy: {field: SIZE, direction: DESC}) {
         edges { size node { name } }
       }
@@ -28,10 +34,43 @@ query = """
   }
 }}
 """
-user = json.loads(subprocess.check_output(["gh", "api", "graphql", "-f", "query="+query]))["data"]["user"]
+def fetch_page(cursor=None):
+    args = ["gh", "api", "graphql", "-f", "query="+query]
+    if cursor:
+        args += ["-f", "after="+cursor]
+    response = json.loads(subprocess.check_output(args))
+    if response.get("errors"):
+        raise RuntimeError("GitHub returned incomplete profile data")
+    public_user = response["data"]["user"]
+    if public_user["id"] != AUTHOR_ID:
+        raise RuntimeError("Unexpected GitHub user")
+    return public_user
+
+
+user = fetch_page()
 calendar = user["contributionsCollection"]["contributionCalendar"]
 repos = user["repositories"]
+page = repos
+while page["pageInfo"]["hasNextPage"]:
+    cursor = page["pageInfo"]["endCursor"]
+    if not cursor:
+        raise RuntimeError("Missing pagination cursor")
+    page = fetch_page(cursor)["repositories"]
+    repos["nodes"].extend(page["nodes"])
+if len({r["name"] for r in repos["nodes"]}) != repos["totalCount"]:
+    raise RuntimeError("Repository list changed while fetching. Retry on the next refresh.")
+# Fail closed on unexpected visibility. Never include non-public data in a card.
+if any(repo["visibility"] != "PUBLIC" for repo in repos["nodes"]):
+    raise RuntimeError("Unexpected non-public result")
 stars = sum(repo["stargazerCount"] for repo in repos["nodes"])
+# GitHub's per-repository contribution counts include all linked author emails.
+# Intersect with the public owner list, even if private activity is visible.
+public_ids = {repo["id"] for repo in repos["nodes"]}
+commits = sum(
+    item["contributions"]["totalCount"]
+    for item in user["contributionsCollection"]["commitContributionsByRepository"]
+    if item["repository"]["visibility"] == "PUBLIC" and item["repository"]["id"] in public_ids
+)
 rng = random.Random(187)
 svg = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500">
 <defs><linearGradient id="sky" x2="1" y2=".4"><stop stop-color="#102528"/><stop offset="1" stop-color="#0e1013"/></linearGradient>
@@ -201,7 +240,7 @@ metrics = [
     ('PRs','totalPullRequestContributions'), ('Reviews','totalPullRequestReviewContributions'),
     ('Repos','totalRepositoryContributions')
 ]
-values = [activity[key] for _,key in metrics]
+values = [commits if key == 'totalCommitContributions' else activity[key] for _,key in metrics]
 maximum = math.log1p(max(values + [1]))
 def point(index, radius):
     angle = 2*math.pi*index/5
@@ -228,7 +267,7 @@ def update_about_card(filename, x, y, width, label_size):
         ("GitHub since", since.year),
         ("Public repos", repos["totalCount"]),
         ("Stars earned", stars),
-        ("Commits · 1 yr", user["contributionsCollection"]["totalCommitContributions"]),
+        ("Commits · 1 yr", commits),
     ]
     parts = ["<!-- statistics -->"]
     for index, (label, number) in enumerate(metrics):
@@ -271,3 +310,27 @@ for artwork in ("chalkboard", "about", "about-mobile"):
     animated = Path("assets", f"{artwork}.svg").read_text()
     still = animated.replace("</defs>", "<style>*{animation:none!important}</style></defs>", 1)
     Path("assets", f"{artwork}-still.svg").write_text(still)
+
+
+# Link to a fresh image when a counter changes. The canonical About files
+# remain available for direct links and as templates for the next run.
+version = f'{repos["totalCount"]}-{stars}-{commits}'
+linked = Path("assets/counters")
+linked.mkdir(exist_ok=True)
+readme = Path("README.md")
+markdown = readme.read_text()
+for stem in ("about", "about-mobile", "about-still", "about-mobile-still"):
+    name = f"{stem}-{version}.svg"
+    source = Path("assets", stem + ".svg")
+    (linked / name).write_bytes(source.read_bytes())
+    # Only update the profile's four intended image URLs.
+    pattern = rf'"\./assets/(?:{stem}|counters/{stem}-\d+-\d+-\d+)\.svg"'
+    markdown, changed = re.subn(pattern, f'"./assets/counters/{name}"', markdown)
+    if changed != 1:
+        raise ValueError(f"Expected one README link to {stem}")
+    for previous in linked.glob(stem + "-*.svg"):
+        if previous.name != name and re.fullmatch(rf"{stem}-\d+-\d+-\d+\.svg", previous.name):
+            previous.unlink()
+if readme.read_text() != markdown:
+    readme.write_text(markdown)
+print(f"Public repos {repos['totalCount']} | Stars earned {stars} | Authored public commits in the past 365 days {commits}")
